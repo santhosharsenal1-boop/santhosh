@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<title>SnapSphere - Explore</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+background:#021722;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:#04131c;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+padding:20px;
+}
+
+.category-box{
+background:#102b3d;
+border-radius:22px;
+padding:15px;
+height:320px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+display:flex;
+flex-direction:column;
+box-shadow:0 0 15px rgba(0,217,255,.25);
+}
+
+.category-box:hover{
+transform:translateY(-6px) scale(1.02);
+box-shadow:0 0 25px rgba(0,217,255,.7);
+}
+
+.category-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:15px;
+display:block;
+}
+
+.grid{
+flex:1;
+overflow:hidden;
+border-radius:15px;
+display:block;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>📷 SnapSphere</h2>
+
+<input
+type="text"
+id="search"
+placeholder="Search categories..."
+onkeyup="searchPhotos()"
+style="max-width:320px; margin:0;"
+>
+
+<div id="navLinks"></div>
+</nav>
+
+<h2 align="center" style="margin-top:20px;">Explore....!</h2>
+
+<div class="gallery-grid">
+
+<div class="category-box" onclick="openCategory('Portrait')">
+<h2>Portrait</h2>
+<div id="Portrait" class="grid"><img src="images/portrait.jpg" alt="Portrait"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Landscape')">
+<h2>Landscape</h2>
+<div id="Landscape" class="grid"><img src="images/landscape.jpg" alt="Landscape"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Street')">
+<h2>Street</h2>
+<div id="Street" class="grid"><img src="images/street.jpg" alt="Street"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Fashion')">
+<h2>Fashion</h2>
+<div id="Fashion" class="grid"><img src="images/fashion.jpg" alt="Fashion"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Wildlife')">
+<h2>Wildlife</h2>
+<div id="Wildlife" class="grid"><img src="images/wildlife.jpg" alt="Wildlife"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Wedding')">
+<h2>Wedding</h2>
+<div id="Wedding" class="grid"><img src="images/wedding.jpg" alt="Wedding"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Product')">
+<h2>Product</h2>
+<div id="Product" class="grid"><img src="images/product.jpg" alt="Product"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Sports')">
+<h2>Sports</h2>
+<div id="Sports" class="grid"><img src="images/sports.jpg" alt="Sports"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Travel')">
+<h2>Travel</h2>
+<div id="Travel" class="grid"><img src="images/travel.jpg" alt="Travel"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Real Estate')">
+<h2>Real Estate</h2>
+<div id="RealEstate" class="grid"><img src="images/realestate.jpg" alt="Real Estate"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Advertising')">
+<h2>Advertising</h2>
+<div id="Advertising" class="grid"><img src="images/advertising.jpg" alt="Advertising"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Food')">
+<h2>Food</h2>
+<div id="Food" class="grid"><img src="images/food.jpg" alt="Food"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Fine Art')">
+<h2>Fine Art</h2>
+<div id="FineArt" class="grid"><img src="images/fineart.jpg" alt="Fine Art"></div>
+</div>
+
+<div class="category-box" onclick="openCategory('Photojournalism')">
+<h2>Photojournalism</h2>
+<div id="Photojournalism" class="grid"><img src="images/photojournalism.jpg" alt="Photojournalism"></div>
+</div>
+
+</div>
+
+<script>
+const sampleImages = {
+    "Portrait": "images/portrait.jpg",
+    "Landscape": "images/landscape.jpg",
+    "Street": "images/street.jpg",
+    "Fashion": "images/fashion.jpg",
+    "Wildlife": "images/wildlife.jpg",
+    "Wedding": "images/wedding.jpg",
+    "Product": "images/product.jpg",
+    "Sports": "images/sports.jpg",
+    "Travel": "images/travel.jpg",
+    "RealEstate": "images/realestate.jpg",
+    "Advertising": "images/advertising.jpg",
+    "Food": "images/food.jpg",
+    "FineArt": "images/fineart.jpg",
+    "Photojournalism": "images/photojournalism.jpg"
+};
+
+async function loadPhotos(){
+    try{
+        let response = await fetch("http://localhost:3000/photos");
+        let photos = await response.json();
+
+        let shownCategories = [];
+
+        photos.forEach(photo => {
+            let categoryId = photo.category.replace(/\s/g, "");
+            let grid = document.getElementById(categoryId);
+
+            if(grid && !shownCategories.includes(categoryId)){
+                shownCategories.push(categoryId);
+                grid.innerHTML = `<img src="http://localhost:3000/${photo.image_path}" alt="${photo.category}">`;
+            }
+        });
+    }
+    catch(err){
+        console.log(err);
+    }
+}
+
+function searchPhotos(){
+    let input = document.getElementById("search").value.toLowerCase();
+    let boxes = document.querySelectorAll(".category-box");
+
+    boxes.forEach(box => {
+        let text = box.innerText.toLowerCase();
+        box.style.display = text.includes(input) ? "flex" : "none";
+    });
+}
+
+function loadNavbar(){
+    const nav = document.getElementById("navLinks");
+    const userRole = localStorage.getItem("role");
+
+    if(userRole === "customer"){
+        nav.innerHTML = `
+            <a href="index.html">Home</a>
+            <a href="booking.html">Hire</a>
+            <a href="orders.html">Orders</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="#" onclick="logout()">Logout</a>
+        `;
+    } else {
+        nav.innerHTML = `
+            <a href="index.html">Home</a>
+            <a href="booking.html">Hire</a>
+            <a href="#" onclick="logout()">Logout</a>
+        `;
+    }
+}
+
+function logout(){
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+
+function openCategory(category){
+    localStorage.setItem("selectedCategory", category);
+    window.location.href = "category.html";
+}
+
+loadNavbar();
+loadPhotos();
+</script>
+
+</body>
+</html>

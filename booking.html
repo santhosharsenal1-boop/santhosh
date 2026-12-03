@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Book Photographer - SnapSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>📸 SnapSphere</h2>
+
+  <input type="text" placeholder="Search photos...">
+
+ <div>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="booking.html">Hire</a>
+    <a href="orders.html">My Profile</a>
+    <a href="login.html">Login</a>
+</div>
+</nav>
+
+<!-- BOOKING SECTION -->
+<section class="booking">
+
+  <div class="booking-container">
+
+    <h2>Book a Photographer 📅</h2>
+
+    <!-- NAME -->
+    <input type="text" id="nameInput" placeholder="Your Name">
+
+    <!-- DATE -->
+    <input type="date">
+
+    <!-- LOCATION -->
+    <input type="text" placeholder="Location">
+
+    <!-- PHOTOGRAPHY TYPE (use your 14 types) -->
+    <select>
+      <option>Portrait</option>
+      <option>Landscape</option>
+      <option>Street</option>
+      <option>Fashion</option>
+      <option>Wildlife</option>
+      <option>Wedding</option>
+      <option>Product</option>
+      <option>Sports</option>
+      <option>Travel</option>
+      <option>Real Estate</option>
+      <option>Advertising</option>
+      <option>Food</option>
+      <option>Fine Art</option>
+      <option>Photojournalism</option>
+    </select>
+
+    <!-- MESSAGE -->
+    <textarea placeholder="Additional Details"></textarea>
+
+    <!-- BUTTON -->
+    <button onclick="bookNow()">Book Now</button>
+
+  </div>
+
+</section>
+<script>
+    window.onload = () => {
+        const name = localStorage.getItem("bookingPhotographer");
+
+        if (name) {
+            document.getElementById("nameInput").value = name;
+        }
+    };
+
+    function bookNow() {
+    const name = document.getElementById("nameInput").value;
+    const date = document.querySelector("input[type='date']").value;
+    const location = document.querySelector("input[placeholder='Location']").value;
+    const type = document.querySelector("select").value;
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    orders.push({
+        photographer: localStorage.getItem("bookingPhotographer"),
+        name: name,
+        date: date,
+        location: location,
+        type: type,
+        price: "Depends",
+        status: "Upcoming"
+    });
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("Booking successful ✅");
+
+    window.location.href = "orders.html";
+}
+</script>
+
+</body>
+</html>

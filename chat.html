@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Chat - SnapSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav>
+  <h2>📸 SnapSphere</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="chat.html">Chat</a>
+  </div>
+</nav>
+
+<section class="chat-container">
+
+  <h2>💬 Chat</h2>
+
+  <!-- CHAT BOX -->
+  <div id="chatBox" class="chat-box"></div>
+
+  <!-- INPUT -->
+  <div class="chat-input">
+    <input type="text" id="message" placeholder="Type message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+</section>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const chatBox = document.getElementById("chatBox");
+
+  if (input.value.trim() !== "") {
+    chatBox.innerHTML += `<p class="msg">${input.value}</p>`;
+    input.value = "";
+  }
+}
+</script>
+
+</body>
+</html>

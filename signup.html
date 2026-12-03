@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Sign Up - SnapSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="signup-page">
+
+<nav>
+    <h2>📷 SnapSphere</h2>
+
+    <div class="nav-links">
+        <a href="index.html" class="btn-fill">Home</a>
+    </div>
+</nav>
+
+<div class="signup-container">
+
+<h2>Create Account 📷</h2>
+
+<form id="signupForm">
+
+<input type="text"
+id="name"
+placeholder="Full Name"
+required><br>
+
+<input type="email"
+id="email"
+placeholder="Email Address"
+required><br>
+
+<input type="password"
+id="password"
+placeholder="Password"
+required><br>
+
+<input type="text"
+id="phone"
+placeholder="Phone Number"
+required><br>
+
+
+
+
+<br>
+
+<select id="role" required>
+
+<option value="">Select Role</option>
+<option value="customer">Customer</option>
+<option value="photographer">Photographer</option>
+
+</select><br>
+
+<button type="button" onclick="signup()">
+Sign Up
+</button>
+
+</form>
+
+<p>
+Already have an account?
+<a href="login.html">Login</a>
+</p>
+
+</div>
+
+
+</script>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Photographer Explorer</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#021722;
+color:white;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:#04131c;
+}
+
+.logo{
+font-size:35px;
+font-weight:bold;
+color:#00d8ff;
+}
+
+.menu{
+display:flex;
+gap:15px;
+}
+
+button{
+padding:12px 18px;
+background:#00d8ff;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* Sections */
+
+.section{
+display:none;
+padding:30px;
+}
+
+.card{
+background:#0d2432;
+padding:25px;
+border-radius:15px;
+margin-top:20px;
+}
+
+/* HOME */
+
+.home-top{
+display:flex;
+justify-content:space-between;
+}
+
+#photoGridContainer{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+}
+
+.category-box{
+width:280px;
+background:#14384d;
+padding:15px;
+border-radius:15px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:15px;
+}
+
+.grid img{
+width:100%;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* Upload */
+
+#upload{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:calc(100vh - 100px);
+
+padding:0;
+
+width:100%;
+}
+
+
+#upload .card{
+
+width:500px;
+
+background:#132936;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:0 0 20px rgba(0,217,255,0.3);
+
+display:flex;
+flex-direction:column;
+
+margin:auto;
+}
+
+
+#upload input,
+#upload select{
+
+width:100%;
+
+padding:14px;
+
+margin-bottom:20px;
+
+border:none;
+
+border-radius:10px;
+
+box-sizing:border-box;
+}
+
+
+#upload button{
+
+display:block;
+
+margin:auto;
+
+width:140px;
+}
+
+.uploadBtn{
+display:inline-block;
+padding:12px 18px;
+background:#00d8ff;
+color:black;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+margin-bottom:20px;   /* add this */
+}
+/* Profile Dropdown */
+
+.dropdown{
+position:relative;
+width:300px;
+}
+
+.dropbtn{
+width:100%;
+}
+
+.dropdown-content{
+
+display:none;
+
+position:absolute;
+
+background:#14384d;
+
+width:100%;
+
+padding:10px;
+
+border-radius:10px;
+
+max-height:200px;
+
+overflow:auto;
+
+z-index:1;
+}
+
+.dropdown-content label{
+display:block;
+padding:5px;
+cursor:pointer;
+}
+
+.review{
+background:#14384d;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+
+<div class="logo">
+📷 SnapSphere
+</div>
+
+<div class="menu">
+
+<button onclick="showSection('home')">
+Home
+</button>
+
+<button onclick="showSection('profile')">
+My Profile
+</button>
+
+<button onclick="showSection('upload')">
+Upload Photo
+</button>
+
+<button onclick="showSection('dashboard')">
+My Dashboard
+</button>
+
+<button onclick="showSection('notification')">
+🔔 Notifications
+</button>
+
+</div>
+
+</nav>
+
+<!-- HOME -->
+
+<div id="home" class="section">
+
+<div class="card">
+
+<div style="display:flex;gap:25px;align-items:center;">
+
+<img
+id="homeProfileImage"
+src="https://via.placeholder.com/120"
+style="
+width:120px;
+height:120px;
+border-radius:50%;
+border:3px solid #00d8ff;
+object-fit:cover;
+">
+
+<div>
+
+<h2 id="homePhotographyName">
+Photography Name
+</h2>
+
+<p>
+<b>Name:</b>
+<span id="homeName">None</span>
+</p>
+
+<p>
+<b>Age:</b>
+<span id="homeAge">None</span>
+</p>
+
+<p>
+<b>Phone:</b>
+<span id="homePhone">None</span>
+</p>
+
+<p>
+<b>Email:</b>
+<span id="homeEmail">None</span>
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<h2 align="center">
+Uploaded Categories
+</h2>
+
+<div id="photoGridContainer">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CATEGORY PAGE -->
+
+<div id="categoryPage" class="section">
+
+<div class="card">
+
+<button onclick="goBack()">
+⬅ Back
+</button>
+
+<h1 id="categoryTitle"
+align="center">
+Category
+</h1>
+
+<h3 id="photoCount"
+align="center">
+Total Photos : 0
+</h3>
+
+<div id="categoryPhotos">
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- PROFILE -->
+
+
+<div id="profile" class="section">
+
+<div class="card">
+
+<h2>
+My Profile
+</h2>
+
+<!-- Profile photo -->
+
+<div style="display:flex;align-items:center;gap:20px;">
+
+<div>
+
+<img
+id="profileImage"
+src="https://via.placeholder.com/120"
+style="
+width:120px;
+height:120px;
+border-radius:50%;
+border:3px solid #00d8ff;
+object-fit:cover;
+">
+
+</div>
+
+<div>
+
+<label
+for="profileUpload"
+class="uploadBtn">
+
+Upload Profile Photo
+
+</label>
+
+<input
+type="file"
+id="profileUpload"
+accept="image/*"
+onchange="changeProfilePhoto()"
+style="display:none;">
+
+</div>
+
+</div>
+
+<br>
+
+<b>Name</b>
+
+<input
+type="text"
+id="nameInput"
+placeholder="Enter Name">
+
+<br><br>
+
+
+<b>Age</b>
+
+<input
+type="number"
+id="ageInput"
+placeholder="Enter Age">
+
+<br><br>
+
+
+<b>Photography Name</b>
+
+<input
+type="text"
+id="photoNameInput"
+placeholder="Enter Photography Name">
+
+<br><br>
+
+
+<b>Phone Number</b>
+
+<input
+type="tel"
+id="phoneInput"
+placeholder="Enter Phone Number">
+
+<br><br>
+
+
+<b>Email</b>
+
+<input
+type="email"
+id="emailInput"
+placeholder="Enter Email">
+
+<br><br>
+
+
+<h3>
+Photography Types:
+<span id="selectedTypes">None</span>
+</h3>
+
+<div class="dropdown">
+
+<button
+class="dropbtn"
+onclick="toggleDropdown()">
+
+Select Photography Types ▼
+
+</button>
+
+<div
+id="dropdownContent"
+class="dropdown-content">
+
+<label><input type="checkbox" value="Portrait" onchange="showSelectedTypes()"> Portrait</label>
+
+<label><input type="checkbox" value="Landscape" onchange="showSelectedTypes()"> Landscape</label>
+
+<label><input type="checkbox" value="Street" onchange="showSelectedTypes()"> Street</label>
+
+<label><input type="checkbox" value="Fashion" onchange="showSelectedTypes()"> Fashion</label>
+
+<label><input type="checkbox" value="Wildlife" onchange="showSelectedTypes()"> Wildlife</label>
+
+<label><input type="checkbox" value="Wedding" onchange="showSelectedTypes()"> Wedding</label>
+
+<label><input type="checkbox" value="Product" onchange="showSelectedTypes()"> Product</label>
+
+<label><input type="checkbox" value="Sports" onchange="showSelectedTypes()"> Sports</label>
+
+<label><input type="checkbox" value="Travel" onchange="showSelectedTypes()"> Travel</label>
+
+<label><input type="checkbox" value="Real Estate" onchange="showSelectedTypes()"> Real Estate</label>
+
+<label><input type="checkbox" value="Advertising" onchange="showSelectedTypes()"> Advertising</label>
+
+<label><input type="checkbox" value="Food" onchange="showSelectedTypes()"> Food</label>
+
+<label><input type="checkbox" value="Fine Art" onchange="showSelectedTypes()"> Fine Art</label>
+
+<label><input type="checkbox" value="Photojournalism" onchange="showSelectedTypes()"> Photojournalism</label>
+
+</div>
+
+</div>
+
+<br><br>
+
+<button onclick="saveProfile()">
+Save Profile
+</button>
+
+<hr>
+
+
+</div>
+
+</div>
+<!-- UPLOAD -->
+
+<div id="upload" class="section">
+
+<div class="card">
+
+<h2 align="center">
+Upload Your Photo 📥
+</h2>
+
+<!-- Choose Photo Button -->
+<button
+type="button"
+class="uploadBtn"
+onclick="document.getElementById('photoFile').click()">
+
+Choose Photo
+
+</button>
+
+<!-- Hidden file input -->
+<input
+type="file"
+id="photoFile"
+multiple
+accept="image/*"
+onchange="showFileName()"
+style="display:none;">
+
+<input
+type="text"
+id="title"
+placeholder="Photo Title">
+
+<input
+type="number"
+id="price"
+placeholder="Price">
+
+<select id="category">
+
+<option>Select Category</option>
+<option>Portrait</option>
+<option>Landscape</option>
+<option>Street</option>
+<option>Fashion</option>
+<option>Wildlife</option>
+<option>Wedding</option>
+<option>Product</option>
+<option>Sports</option>
+<option>Travel</option>
+<option>Real Estate</option>
+<option>Advertising</option>
+<option>Food</option>
+<option>Fine Art</option>
+<option>Photojournalism</option>
+
+</select>
+
+<center>
+
+<button
+type="button"
+class="uploadBtn"
+onclick="uploadPhoto()">
+
+Upload
+
+</button>
+
+</center>
+
+</div>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="section">
+
+<div class="card">
+
+<h2>
+Dashboard 📊
+</h2>
+
+<h3>Uploads</h3>
+
+Wedding : 5 photos<br>
+Wildlife : 3 photos<br>
+Fashion : 4 photos
+
+<h3>Bookings</h3>
+
+Wedding : 2 bookings<br>
+Travel : 1 booking
+
+<h3>Earnings</h3>
+
+₹10000
+
+</div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+
+<div id="notification" class="section">
+
+<div class="card">
+
+<h2>
+Notification 🔔
+</h2>
+
+<p>🗓 Booking Request Incoming</p>
+
+<p>💬 New Chat Message</p>
+
+</div>
+
+</div>
+
+<div style="padding:30px">
+
+<h2>
+Reviews ⭐
+</h2>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐ Excellent photographer
+
+</div>
+
+<div class="review">
+
+⭐⭐⭐⭐ Great editing skills
+
+</div>
+
+<div class="review">
+
+⭐⭐⭐⭐⭐ Fast delivery
+
+</div>
+
+</div>
+
+<script>
+
+
+function showSection(id){
+
+let sections=
+document.querySelectorAll(".section");
+
+sections.forEach(section=>{
+
+section.style.display="none";
+
+});
+
+document.getElementById(id)
+.style.display="block";
+
+localStorage.setItem(
+"currentPage",
+id
+);
+
+}
+
+function toggleDropdown(){
+
+let menu=
+document.getElementById(
+"dropdownContent"
+);
+
+menu.style.display=
+
+menu.style.display==="block"
+
+? "none"
+
+: "block";
+
+}
+
+
+function showSelectedTypes(){
+
+let checked=
+
+document.querySelectorAll(
+'#dropdownContent input:checked'
+);
+
+let selected=[];
+
+checked.forEach(item=>{
+
+selected.push(item.value);
+
+});
+
+document.getElementById(
+"selectedTypes"
+).innerText=
+
+selected.length>0 ?
+
+selected.join(", ")
+
+:"None";
+
+}
+
+function previewImage(event){
+
+const img=
+document.getElementById("preview");
+
+img.src=
+URL.createObjectURL(
+event.target.files[0]
+);
+
+}
+function showFileName(){
+console.log("Files selected");
+}
+
+
+async function uploadPhoto(){
+
+    alert("Button clicked");
+
+let files =
+document.getElementById("photoFile").files;
+
+let title =
+document.getElementById("title").value;
+
+let price =
+document.getElementById("price").value;
+
+let category =
+document.getElementById("category").value;
+
+if(files.length===0){
+    alert("Please select photos");
+    return;
+}
+
+let formData = new FormData();
+
+for(let i=0;i<files.length;i++){
+
+    formData.append(
+        "photo",
+        files[i]
+    );
+
+}
+
+formData.append(
+"user_id",
+1
+);
+
+formData.append(
+"title",
+title
+);
+
+formData.append(
+"price",
+price
+);
+
+formData.append(
+"category",
+category
+);
+
+try{
+
+let response =
+await fetch(
+"http://localhost:3000/uploadphoto",
+{
+method:"POST",
+body:formData
+}
+);
+
+let result=
+await response.text();
+
+alert(result);
+
+document.getElementById("photoFile").value="";
+document.getElementById("title").value="";
+document.getElementById("price").value="";
+document.getElementById("category").selectedIndex=0;
+
+}
+catch(err){
+
+console.log(err);
+alert("Upload Failed");
+
+}
+
+}
+
+
+function openCategory(category){
+
+showSection("categoryPage");
+
+document.getElementById(
+"categoryTitle"
+).innerText=category;
+
+let photos=
+window.categoryPhotos[category];
+
+document.getElementById(
+"photoCount"
+).innerText=
+"Total Photos : "+photos.length;
+
+let container=
+document.getElementById(
+"categoryPhotos"
+);
+
+container.innerHTML="";
+
+photos.forEach((photo,index)=>{
+
+container.innerHTML+=`
+
+<div class="card"
+style="
+width:300px;
+display:inline-block;
+margin:20px;
+position:relative;
+vertical-align:top;
+">
+
+<h3 align="center">
+
+${photo.title}
+
+</h3>
+
+<img
+src="${photo.image}"
+
+style="
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+">
+
+<h3 align="center">
+
+₹${photo.price}
+
+</h3>
+
+<button
+onclick="deletePhoto(${photo.photo_id})"
+
+style="
+position:absolute;
+bottom:15px;
+right:15px;
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+background:rgba(255,0,0,0.15);
+backdrop-filter:blur(10px);
+color:#ff4d4d;
+font-size:22px;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 4px 15px rgba(255,0,0,0.3);
+transition:0.3s;
+"
+
+onmouseover="
+this.style.transform='scale(1.15)';
+this.style.background='rgba(255,0,0,0.3)';
+"
+
+onmouseout="
+this.style.transform='scale(1)';
+this.style.background='rgba(255,0,0,0.15)';
+">
+
+🗑️
+
+</button>
+</div>
+
+`;
+
+});
+
+}
+function goBack(){
+
+document.getElementById(
+"categoryPhotos"
+).innerHTML="";
+
+showSection("home");
+
+}
+
+async function deletePhoto(photo_id){
+
+if(!confirm("Delete this photo?")){
+return;
+}
+
+try{
+
+let response = await fetch(
+`http://localhost:3000/deletePhoto/${photo_id}`,
+{
+method:"DELETE"
+}
+);
+
+let result = await response.json();
+
+if(result.success){
+
+alert("Photo Deleted");
+
+/* reload photos */
+await loadUploadedPhotos();
+
+/* get current category */
+let currentCategory =
+document.getElementById(
+"categoryTitle"
+).innerText;
+
+/* check remaining photos */
+if(
+window.categoryPhotos[currentCategory] &&
+window.categoryPhotos[currentCategory].length>0
+){
+
+/* stay in same category */
+openCategory(currentCategory);
+
+}else{
+
+/* go home only when category becomes empty */
+showSection("home");
+
+}
+
+}
+
+}catch(err){
+
+console.log(err);
+
+alert("Delete Failed");
+
+}
+
+}
+
+function saveProfile(){
+
+let name=
+document.getElementById(
+"nameInput"
+).value;
+
+let age=
+document.getElementById(
+"ageInput"
+).value;
+
+let photoName=
+document.getElementById(
+"photoNameInput"
+).value;
+
+let phone=
+document.getElementById(
+"phoneInput"
+).value;
+
+let email=
+document.getElementById(
+"emailInput"
+).value;
+
+
+/* Update Home Page */
+
+document.getElementById(
+"homeName"
+).innerText=name;
+
+document.getElementById(
+"homeAge"
+).innerText=age;
+
+document.getElementById(
+"homePhone"
+).innerText=phone;
+
+document.getElementById(
+"homeEmail"
+).innerText=email;
+
+document.getElementById(
+"homePhotographyName"
+).innerText=photoName;
+
+
+/* Go automatically to Home */
+/ * removed automatic home navigation * /
+
+
+/* Show saved notification */
+
+/* Show saved notification */
+
+setTimeout(function(){
+
+alert("Profile Updated Successfully");
+
+},300);
+
+}
+function changeProfilePhoto(){
+
+let file =
+document.getElementById(
+"profileUpload"
+).files[0];
+
+if(!file){
+return;
+}
+
+let reader =
+new FileReader();
+
+reader.onload=function(e){
+
+document.getElementById(
+"profileImage"
+).src =
+e.target.result;
+
+document.getElementById(
+"homeProfileImage"
+).src =
+e.target.result;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+
+async function loadUploadedPhotos(){
+
+    window.categoryPhotos={};
+try{
+
+let response=await fetch(
+"http://localhost:3000/photos"
+);
+
+let photos=await response.json();
+
+let container=
+document.getElementById(
+"photoGridContainer"
+);
+
+container.innerHTML="";
+
+/* Keep old functions working */
+
+photos.forEach(photo=>{
+
+if(
+!window.categoryPhotos[photo.category]
+){
+
+window.categoryPhotos[
+photo.category
+]=[];
+
+}
+
+window.categoryPhotos[
+photo.category
+].push({
+
+photo_id:photo.photo_id,
+title:photo.title,
+price:photo.price,
+
+image:
+"http://localhost:3000/"
++photo.image_path
+
+});
+
+});
+
+for(let category in window.categoryPhotos){
+
+container.innerHTML+=`
+
+<div
+class="category-box"
+onclick="openCategory('${category}')"
+id="${category}">
+
+<h3>${category}</h3>
+
+<div class="grid">
+
+<img
+src="${
+window.categoryPhotos[
+category
+][0].image
+}">
+
+</div>
+
+</div>
+
+`;
+
+}
+
+}
+catch(err){
+
+console.log(err);
+
+}
+
+}
+
+// Open Home page by default
+
+// Open Home page by default
+
+document.addEventListener(
+"DOMContentLoaded",
+function(){
+
+window.categoryPhotos={};
+
+loadUploadedPhotos();
+
+let currentPage=
+localStorage.getItem(
+"currentPage"
+);
+
+if(currentPage){
+
+showSection(currentPage);
+
+}else{
+
+showSection("home");
+
+}
+
+}
+);
+</script>
+
+</body>
+</html>

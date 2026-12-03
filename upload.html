@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Upload - SnapSphere</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+<h2>📸 SnapSphere</h2>
+
+<input type="text" placeholder="Search photos...">
+
+<div>
+<a href="index.html">Home</a>
+<a href="explore.html">Explore</a>
+<a href="upload.html">Sell</a>
+<a href="booking.html">Hire</a>
+<a href="login.html">Login</a>
+</div>
+
+</nav>
+
+<!-- UPLOAD SECTION -->
+<div class="upload-container">
+
+<h2>Upload Your Photo 📤</h2>
+
+<!-- FILE -->
+<button
+type="button"
+class="chooseBtn"
+onclick="document.getElementById('photoFile').click()">
+Choose Photo
+</button>
+
+<input
+type="file"
+id="photoFile"
+multiple
+accept="image/*"
+onchange="previewImage(event)"
+style="display:none;">
+
+<p id="fileName"></p>
+
+<img
+id="preview"
+width="100%"
+style="margin-top:10px;border-radius:10px;">
+<!-- TITLE -->
+<input
+type="text"
+id="title"
+placeholder="Photo Title">
+
+<!-- PRICE -->
+<input
+type="number"
+id="price"
+placeholder="Price (₹)">
+
+<!-- CATEGORY -->
+<select id="category">
+
+<option>Select Category</option>
+
+<option>Portrait</option>
+<option>Landscape</option>
+<option>Street</option>
+<option>Fashion</option>
+<option>Wildlife</option>
+<option>Wedding</option>
+<option>Product</option>
+<option>Sports</option>
+<option>Travel</option>
+<option>Real Estate</option>
+<option>Advertising</option>
+<option>Food</option>
+<option>Fine Art</option>
+<option>Photojournalism</option>
+
+</select>
+
+<!-- BUTTON -->
+<button onclick="uploadPhoto()">
+Upload
+</button>
+
+</div>
+
+<script>
+
+function previewImage(event){
+
+const img=
+document.getElementById(
+"preview"
+);
+
+img.src=
+URL.createObjectURL(
+event.target.files[0]
+);
+
+}
+
+
+
+async function uploadPhoto(){
+
+let files=
+document.getElementById(
+"photoFile"
+).files;
+
+let formData=
+new FormData();
+
+for(let i=0;i<files.length;i++){
+
+formData.append(
+"photo",
+files[i]
+);
+
+}
+
+formData.append(
+"user_id",
+1
+);
+
+formData.append(
+"title",
+document.getElementById(
+"title"
+).value
+);
+
+formData.append(
+"price",
+document.getElementById(
+"price"
+).value
+);
+
+formData.append(
+"category",
+document.getElementById(
+"category"
+).value
+);
+
+try{
+
+let response=
+await fetch(
+"http://localhost:3000/uploadphoto",
+{
+method:"POST",
+body:formData
+}
+);
+
+let result=
+await response.text();
+
+alert(result);
+
+/* stay on same page */
+
+document.getElementById(
+"photoFile"
+).value="";
+
+document.getElementById(
+"title"
+).value="";
+
+document.getElementById(
+"price"
+).value="";
+
+document.getElementById(
+"category"
+).selectedIndex=0;
+
+document.getElementById(
+"preview"
+).src="";
+
+}
+catch(err){
+
+console.log(err);
+
+alert(
+"Upload Failed"
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

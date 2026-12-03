@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SnapSphere - My Wishlist</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        body {
+            background: linear-gradient(135deg, #021018, #031924, #042230);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 45px;
+            background: rgba(2, 16, 24, 0.92);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+        }
+        nav h2 { color: #00d9ff; margin: 0; font-size: 26px; }
+        .nav-links a {
+            color: #00d9ff;
+            text-decoration: none;
+            margin-left: 14px;
+            padding: 8px 18px;
+            border: 1.5px solid #00d9ff;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            background: #00d9ff;
+            color: #021018;
+        }
+        .wishlist-header {
+            text-align: center;
+            padding: 35px 20px 10px;
+        }
+        .wishlist-header h1 {
+            font-size: 36px;
+            color: #00d9ff;
+            margin-bottom: 8px;
+        }
+        .wishlist-header p {
+            color: #b8dce8;
+            font-size: 16px;
+        }
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 26px;
+            padding: 30px 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .wish-card {
+            background: rgba(12, 39, 56, 0.85);
+            border: 1px solid rgba(0, 217, 255, 0.25);
+            border-radius: 18px;
+            padding: 16px;
+            position: relative;
+            transition: 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .wish-card:hover {
+            transform: translateY(-6px);
+            border-color: #00d9ff;
+            box-shadow: 0 0 24px rgba(0, 217, 255, 0.45);
+        }
+        .badge {
+            position: absolute;
+            top: 26px;
+            left: 26px;
+            background: rgba(2, 16, 24, 0.85);
+            color: #00d9ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #00d9ff;
+        }
+        .wish-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .wish-info {
+            padding: 12px 4px;
+            text-align: left;
+        }
+        .wish-info h3 {
+            margin: 0 0 5px;
+            font-size: 19px;
+            color: #ffffff;
+        }
+        .wish-info .photographer {
+            font-size: 13px;
+            color: #9ec5d4;
+            margin-bottom: 8px;
+        }
+        .wish-info .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+        .wish-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-buy {
+            flex: 2;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #00d9ff, #0099ff);
+            color: #021018;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .btn-buy:hover {
+            box-shadow: 0 0 14px rgba(0, 217, 255, 0.6);
+        }
+        .btn-remove {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ff4d6d;
+            border-radius: 10px;
+            background: rgba(255, 77, 109, 0.15);
+            color: #ff4d6d;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .btn-remove:hover {
+            background: #ff4d6d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>📷 SnapSphere</h2>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="orders.html">My Orders</a>
+        <a href="booking.html">Hire</a>
+    </div>
+</nav>
+
+<div class="wishlist-header">
+    <h1>❤️ Your Wishlist</h1>
+    <p>Saved photographs ready to purchase anytime</p>
+</div>
+
+<div class="wishlist-grid" id="wishlistGrid"></div>
+
+<script>
+const API = "http://localhost:3000";
+
+const sampleWishlist = [
+    { title: "Misty Forest Deer", category: "Wildlife", price: 800, photographer: "Arun Kumar", image_path: "images/wildlife.jpg" },
+    { title: "Golden Hour Portrait", category: "Portrait", price: 550, photographer: "Divya Sharma", image_path: "images/portrait.jpg" },
+    { title: "Royal Couple Moments", category: "Wedding", price: 1500, photographer: "Rahul Verma", image_path: "images/wedding.jpg" },
+    { title: "Gourmet Street Platter", category: "Food", price: 450, photographer: "Ananya Iyer", image_path: "images/food.jpg" }
+];
+
+let currentItems = [];
+
+async function loadWishlist() {
+    const grid = document.getElementById("wishlistGrid");
+    grid.innerHTML = "";
+
+    let dbItems = [];
+    try {
+        const res = await fetch(`${API}/wishlist`);
+        dbItems = await res.json();
+    } catch (e) {
+        console.log("Fetching local/sample wishlist");
+    }
+
+    const localItems = JSON.parse(localStorage.getItem("wishlist")) || [];
+    const formattedLocal = localItems.map((item, idx) => {
+        if (typeof item === "string") {
+            return { title: "Saved Photograph", category: "Featured", price: 600, photographer: "SnapSphere Pro", image_path: item };
+        }
+        return item;
+    });
+
+    // Combine MySQL items, localStorage items, or fallback to attractive sample items
+    currentItems = [...dbItems, ...formattedLocal];
+    if (currentItems.length === 0) {
+        currentItems = [...sampleWishlist];
+    }
+
+    currentItems.forEach((item, index) => {
+        const imgSrc = item.image_path.startsWith("uploads/") ? `${API}/${item.image_path}` : item.image_path;
+        const card = document.createElement("div");
+        card.className = "wish-card";
+        card.innerHTML = `
+            <div>
+                <span class="badge">${item.category || "Photography"}</span>
+                <img src="${imgSrc}" alt="${item.title}">
+                <div class="wish-info">
+                    <h3>${item.title || "Captured Moment"}</h3>
+                    <div class="photographer"><i class="fa-solid fa-camera"></i> ${item.photographer || "SnapSphere Artist"}</div>
+                    <div class="price">₹${item.price || 500}</div>
+                </div>
+            </div>
+            <div class="wish-actions">
+                <button class="btn-buy" onclick="purchaseFromWishlist(${index})"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button>
+                <button class="btn-remove" onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+async function purchaseFromWishlist(index) {
+    const item = currentItems[index];
+    const user_id = localStorage.getItem("user_id") || 1;
+
+    try {
+        await fetch(`${API}/order`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                user_id,
+                photo_id: item.photo_id || 1,
+                title: item.title,
+                category: item.category,
+                price: item.price,
+                image_path: item.image_path
+            })
+        });
+    } catch (e) { console.log(e); }
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push({ image: item.image_path, category: item.category, price: item.price, status: "Order Placed" });
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert(`"${item.title}" purchased and added to My Orders! ✅`);
+}
+
+function removeItem(index) {
+    currentItems.splice(index, 1);
+    localStorage.setItem("wishlist", JSON.stringify(currentItems));
+    const grid = document.getElementById("wishlistGrid");
+    grid.children[index]?.remove();
+}
+
+loadWishlist();
+</script>
+
+</body>
+</html>

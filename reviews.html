@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Reviews - SnapSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav>
+  <h2>📸 SnapSphere</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="reviews.html">Reviews</a>
+  </div>
+</nav>
+
+<section class="review-container">
+
+  <h2>⭐ Reviews</h2>
+
+  <!-- TEXTAREA -->
+  <textarea id="reviewText" placeholder="Write review..."></textarea>
+
+  <button onclick="addReview()">Submit</button>
+
+  <!-- DISPLAY -->
+  <div id="reviewList"></div>
+
+</section>
+
+<script>
+function addReview() {
+  const text = document.getElementById("reviewText");
+  const list = document.getElementById("reviewList");
+
+  if (text.value.trim() !== "") {
+    list.innerHTML += `<p class="review">${text.value}</p>`;
+    text.value = "";
+  }
+}
+</script>
+
+</body>
+</html>

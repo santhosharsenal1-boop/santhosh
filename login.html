@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login - SnapSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+<div class="bg-dots top-left"></div>
+<div class="bg-dots top-right"></div>
+<div class="wave-line"></div>
+
+    <!-- ✅ NAVBAR -->
+    <nav>
+        <h2>📷 SnapSphere</h2>
+
+       
+        <div class="nav-links">
+            <a href="index.html" class="btn-fill">Home</a>
+        </div>
+    </nav>
+
+
+    <!-- ✅ LOGIN FORM -->
+    <div class="login-container">
+        <h2>Login</h2>
+
+       <form onsubmit="return loginUser()">
+    <input type="email" id="email" placeholder="Email Address" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+
+    <!-- ✅ ADD ROLE -->
+    <select id="role" required>
+        <option value="">Select Role</option>
+        <option value="customer">Customer</option>
+        <option value="photographer">Photographer</option>
+    </select><br>
+<button type="button" onclick="login()">
+Login
+</button>
+</form>
+        <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </div>
+
+
+    <!-- ✅ CONNECT JS -->
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

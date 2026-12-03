@@ -1,0 +1,1601 @@
+/* =========================================================
+                        RESET / BODY
+========================================================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: #03141c;
+    color: white;
+    min-height: 100vh;
+
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+/* BACKGROUND EFFECTS */
+
+.bg-circle{
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0,217,255,0.08);
+    filter: blur(2px);
+    z-index: -1;
+}
+
+.top-right{
+    width: 280px;
+    height: 280px;
+    top: -80px;
+    right: -80px;
+}
+
+.bottom-left{
+    width: 220px;
+    height: 220px;
+    bottom: 250px;
+    left: -100px;
+}
+
+/* DOTS */
+
+.dots{
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background-image: radial-gradient(#00d9ff 1px, transparent 1px);
+    background-size: 12px 12px;
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.dots-right{
+    right: 40px;
+    top: 150px;
+}
+
+.dots-left{
+    left: 40px;
+    top: 80px;
+}
+
+/* WAVE */
+
+.wave{
+    position: absolute;
+    width: 100%;
+    height: 200px;
+    top: 260px;
+    left: 0;
+    background: url("data:image/svg+xml,%3Csvg width='1440' height='320' viewBox='0 0 1440 320' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%2300d9ff' fill-opacity='0.08' d='M0,160L48,165.3C96,171,192,181,288,181.3C384,181,480,171,576,170.7C672,171,768,181,864,192C960,203,1056,213,1152,202.7C1248,192,1344,160,1392,144L1440,128V320H1392C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320H0V160Z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+
+/* =========================================================
+                        NAVBAR
+========================================================= */
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 45px;
+    background: #021018;
+}
+
+nav h2{
+    color: #00d9ff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links{
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+/* SIGN UP */
+
+.btn-outline{
+    border: 2px solid #00d9ff;
+    color: #00d9ff;
+    background: transparent;
+}
+
+.btn-outline:hover{
+    background: #00d9ff;
+    color: #021018;
+}
+
+/* LOGIN */
+
+.btn-fill{
+    background: #00d9ff;
+    color: #021018;
+    font-weight: bold;
+}
+
+.btn-fill:hover{
+    opacity: 0.85;
+}
+
+
+/* =========================================================
+                        HERO SECTION
+========================================================= */
+
+.hero{
+    text-align: center;
+    padding: 60px 20px 70px;}
+
+.hero h1{
+    font-size: 95px;
+    color: #00d9ff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero-camera{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.hero-camera .line{
+    width: 60px;
+    height: 2px;
+    background: #00d9ff;
+}
+
+.camera-icon{
+    color: #00d9ff;
+    font-size: 22px;
+}
+.hero-line{
+    width: 140px;
+    height: 2px;
+    background: #00d9ff;
+    margin: 10px auto;
+}
+
+.hero-icon{
+    color: #00d9ff;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.hero p{
+    color: #dcdcdc;
+    font-size: 28px;
+}
+
+
+/* =========================================================
+                    PHOTOGRAPHY TYPES
+========================================================= */
+
+.types-section{
+    padding: 20px 50px 60px;
+}
+
+.types-section h2{
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 35px;
+    color: white;
+    position: relative;
+}
+
+.types-section h2::before,
+.types-section h2::after{
+    content: "";
+    width: 85px;
+    height: 2px;
+    background: #00d9ff;
+    display: inline-block;
+    margin: 0 14px;
+    vertical-align: middle;
+    position: relative;
+    top: -6px;
+}
+
+.types-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px,1fr));
+    gap: 8px;
+}
+
+
+/* =========================================================
+                        TYPE CARD
+========================================================= */
+
+.type-card{
+    position: relative;
+    height: 105px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.4s;
+}
+
+.type-card::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+.type-card h3{
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: bold;
+}
+
+.type-card h3::first-line{
+    color: #00d9ff;
+    font-size: 16px;
+}
+
+.type-card:hover{
+    transform: scale(1.03);
+}
+
+
+/* =========================================================
+                    BACKGROUND IMAGES
+========================================================= */
+
+.type-card:nth-child(1){
+    background-image: url('../images/portrait.jpg');
+}
+
+.type-card:nth-child(2){
+    background-image: url('../images/landscape.jpg');
+}
+
+.type-card:nth-child(3){
+    background-image: url('../images/street.jpg');
+}
+
+.type-card:nth-child(4){
+    background-image: url('../images/fashion.jpg');
+}
+
+.type-card:nth-child(5){
+    background-image: url('../images/wildlife.jpg');
+}
+
+.type-card:nth-child(6){
+    background-image: url('../images/wedding.jpg');
+}
+
+.type-card:nth-child(7){
+    background-image: url('../images/product.jpg');
+}
+
+.type-card:nth-child(8){
+    background-image: url('../images/sports.jpg');
+}
+
+.type-card:nth-child(9){
+    background-image: url('../images/travel.jpg');
+}
+
+.type-card:nth-child(10){
+    background-image: url('../images/realestate.jpg');
+}
+
+.type-card:nth-child(11){
+    background-image: url('../images/advertising.jpg');
+}
+
+.type-card:nth-child(12){
+    background-image: url('../images/food.jpg');
+}
+
+.type-card:nth-child(13){
+    background-image: url('../images/fineart.jpg');
+}
+
+.type-card:nth-child(14){
+    background-image: url('../images/photojournalism.jpg');
+}
+
+
+/* =========================================================
+                        RESPONSIVE
+========================================================= */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero h1{
+        font-size: 45px;
+    }
+
+    .hero p{
+        font-size: 20px;
+    }
+
+    .types-section h2{
+        font-size: 28px;
+    }
+
+    .types-grid{
+        grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+    }
+
+    .type-card{
+        height: 90px;
+    }
+
+}
+
+/* =====================================================
+                    LOGIN PAGE
+===================================================== */
+
+.login-container{
+    width: 320px;
+    margin: 80px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,198,255,0.2);
+    backdrop-filter: blur(5px);
+}
+
+.login-container h2{
+    margin-bottom: 20px;
+    color: #00d9ff;
+}
+
+.login-container input,
+.login-container select{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+}
+
+.login-container button{
+    padding: 12px;
+    width: 100%;
+    background: #00c6ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.login-container button:hover{
+    background: #0094cc;
+}
+
+
+/* =====================================================
+                    PROFILE PAGE
+===================================================== */
+
+.profile{
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+/* TAGS */
+
+.specializations{
+    list-style: none;
+    padding: 0;
+}
+
+.specializations li{
+    display: inline-block;
+    margin: 5px;
+    padding: 8px 15px;
+    background: #00c6ff;
+    color: #0f2027;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* GALLERY */
+
+.profile-gallery{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.profile-gallery img{
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* BUTTON */
+
+.book-btn{
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #00c6ff;
+    color: #0f2027;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.book-btn:hover{
+    background: #0094cc;
+}
+
+
+/* =====================================================
+                PHOTOGRAPHERS SECTION
+===================================================== */
+
+.photographers{
+    text-align: center;
+    padding: 70px 30px;
+}
+
+.photographers h2{
+    font-size: 42px;
+    color: #00d9ff;
+    margin-bottom: 40px;
+}
+
+/* GRID */
+
+.photographer-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 25px;
+}
+
+/* CARD */
+
+.photographer-card{
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 18px;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.photographer-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(0,198,255,0.3);
+}
+
+.photographer-card h3{
+    margin-bottom: 15px;
+    color: #00d9ff;
+    font-size: 24px;
+}
+
+.photographer-card p{
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+/* BUTTON */
+
+.photographer-card button{
+    padding: 10px 22px;
+    background: #00c6ff;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.photographer-card button:hover{
+    background: #0094cc;
+}
+
+
+/* =====================================================
+                    UPLOAD PAGE
+===================================================== */
+
+.upload-container{
+    width: 360px;
+    margin: 80px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,198,255,0.2);
+}
+
+.upload-container h2{
+    margin-bottom: 20px;
+    color: #00d9ff;
+}
+
+.upload-container input,
+.upload-container select{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+}
+
+.upload-container button{
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: #00c6ff;
+    color: #0f2027;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.upload-container button:hover{
+    background: #0094cc;
+}
+
+
+/* =====================================================
+                    SERVICES PAGE
+===================================================== */
+
+.services{
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.services h2{
+    margin-bottom: 30px;
+    color: #00c6ff;
+    font-size: 42px;
+}
+
+/* GRID */
+
+.services-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+}
+
+/* CARD */
+
+.service-card{
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.service-card:hover{
+    transform: translateY(-8px);
+    background: #00c6ff;
+    color: #0f2027;
+}
+
+.service-card h3{
+    margin-bottom: 10px;
+}
+
+.service-card p{
+    color: #00c6ff;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+                    PHOTO PAGE
+===================================================== */
+
+.photo-page{
+    padding: 50px;
+}
+
+.photo-container{
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.photo-container img{
+    width: 400px;
+    border-radius: 10px;
+}
+
+.photo-details{
+    max-width: 450px;
+}
+
+.category{
+    color: #00c6ff;
+    margin-bottom: 10px;
+}
+
+.description{
+    margin: 15px 0;
+    opacity: 0.8;
+}
+
+/* BUTTONS */
+
+.buy-btn{
+    padding: 10px 22px;
+    background: #00c6ff;
+    color: #0f2027;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.contact-btn{
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid #00c6ff;
+    color: #00c6ff;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.buy-btn:hover{
+    background: #0094cc;
+}
+
+.contact-btn:hover{
+    background: #00c6ff;
+    color: #0f2027;
+}
+
+
+/* =====================================================
+                    BOOKING PAGE
+===================================================== */
+
+.booking{
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.booking-container{
+    width: 380px;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,198,255,0.2);
+}
+
+.booking-container h2{
+    margin-bottom: 20px;
+    color: #00c6ff;
+}
+
+.booking-container input,
+.booking-container select,
+.booking-container textarea{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+}
+
+.booking-container textarea{
+    resize: none;
+    height: 100px;
+}
+
+.booking-container button{
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    background: #00c6ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.booking-container button:hover{
+    background: #0094cc;
+}
+
+
+/* =====================================================
+                    ORDERS PAGE
+===================================================== */
+
+.orders{
+    padding: 40px;
+}
+
+.order-card{
+    background: rgba(255,255,255,0.08);
+    margin: 15px auto;
+    padding: 25px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+}
+
+
+/* =====================================================
+                    CHAT PAGE
+===================================================== */
+
+.chat-container{
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.chat-box{
+    background: rgba(255,255,255,0.08);
+    height: 300px;
+    overflow-y: auto;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.msg{
+    background: #00c6ff;
+    color: #0f2027;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 5px 0;
+    width: fit-content;
+}
+
+.chat-input{
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input{
+    flex: 1;
+    padding: 10px;
+}
+
+.chat-input button{
+    padding: 10px;
+    background: #00c6ff;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+                    REVIEW PAGE
+===================================================== */
+
+.review-container{
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.review-container textarea{
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.review-container button{
+    padding: 10px 22px;
+    background: #00c6ff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.review{
+    background: rgba(255,255,255,0.08);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+                    RESPONSIVE
+===================================================== */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero h1{
+        font-size: 45px;
+    }
+
+    .hero p{
+        font-size: 20px;
+    }
+
+    .types-section h2,
+    .photographers h2,
+    .services h2{
+        font-size: 32px;
+    }
+
+    .photo-container{
+        flex-direction: column;
+    }
+
+    .photo-container img{
+        width: 100%;
+    }
+
+}
+<body class="signup-page">
+
+    <div class="bg-dots top-left"></div>
+    <div class="bg-dots top-right"></div>
+    <div class="wave-line"></div>
+
+<nav>
+    <h2>📷 SnapSphere</h2>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+    </div>
+</nav>
+
+<div class="signup-container">
+
+    <h2>Create Account 📷</h2>
+
+    <form onsubmit="return registerUser()">
+
+        <input type="text" id="name" placeholder="Full Name" required><br>
+
+        <input type="email" id="email" placeholder="Email Address" required><br>
+
+        <input type="password" id="password" placeholder="Password" required><br>
+
+        <select id="role" required>
+            <option value="">Select Role</option>
+            <option value="customer">Customer</option>
+            <option value="photographer">Photographer</option>
+        </select><br>
+
+        <button type="submit">Sign Up</button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+</body>
+/* ===== SIGNUP PAGE FIX ===== */
+
+.signup-page{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(135deg,#00141c,#001f2b,#002635);
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Navbar */
+
+nav{
+    width:100%;
+    padding:20px 50px;
+    background: rgba(0,0,0,0.25);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:10;
+    box-sizing:border-box;
+}
+
+nav h2{
+    color:#00d9ff;
+    font-size:38px;
+    margin:0;
+}
+
+
+
+/* Background Effects */
+
+.signup-page::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:rgba(0,255,255,0.08);
+    border-radius:50%;
+    top:-180px;
+    right:-120px;
+    filter:blur(20px);
+}
+
+.signup-page::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(0,255,255,0.06);
+    border-radius:50%;
+    bottom:-150px;
+    left:-100px;
+    filter:blur(15px);
+}
+
+.bg-dots{
+    position:absolute;
+    width:180px;
+    height:180px;
+    background-image: radial-gradient(cyan 1px, transparent 1px);
+    background-size:15px 15px;
+    opacity:0.3;
+}
+
+.top-left{
+    top:40px;
+    left:40px;
+}
+
+.top-right{
+    top:40px;
+    right:40px;
+}
+
+.wave-line{
+    position:absolute;
+    width:120%;
+    height:180px;
+    background:rgba(0,255,255,0.05);
+    border-radius:50%;
+    top:42%;
+    left:-10%;
+    transform:rotate(-2deg);
+}
+
+/* Center Signup Box */
+
+.signup-container{
+    width:420px;
+    margin:80px auto;
+    padding:40px;
+    background:rgba(0,15,25,0.75);
+    border:1px solid rgba(0,255,255,0.2);
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 30px rgba(0,255,255,0.15);
+    position:relative;
+    z-index:10;
+}
+
+/* Heading */
+
+.signup-container h2{
+    color:white;
+    text-align:center;
+    font-size:42px;
+    margin-bottom:30px;
+}
+
+/* Inputs */
+
+.signup-container input,
+.signup-container select{
+    width:100%;
+    padding:14px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+.signup-container input::placeholder{
+    color:rgba(255,255,255,0.7);
+}
+
+/* Button */
+
+.signup-container button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#00d9ff,#0099ff);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signup-container button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 20px rgba(0,217,255,0.5);
+}
+
+/* Login Text */
+
+.signup-container p{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+    font-size:16px;
+}
+
+.signup-container a{
+    color:#00d9ff;
+    text-decoration:none;
+}
+.signup-container select{
+    color:white;
+    background:#102432;
+}
+
+.signup-container select option{
+    background:#102432;
+    color:white;
+}
+/* ===== LOGIN PAGE DESIGN ===== */
+
+.login-page{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(135deg,#00141c,#001f2b,#002635);
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Background Glow */
+
+.login-page::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:rgba(0,255,255,0.08);
+    border-radius:50%;
+    top:-180px;
+    right:-120px;
+    filter:blur(20px);
+}
+
+.login-page::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(0,255,255,0.06);
+    border-radius:50%;
+    bottom:-150px;
+    left:-100px;
+    filter:blur(15px);
+}
+
+/* Dots */
+
+.bg-dots{
+    position:absolute;
+    width:180px;
+    height:180px;
+    background-image: radial-gradient(cyan 1px, transparent 1px);
+    background-size:15px 15px;
+    opacity:0.3;
+}
+
+.top-left{
+    top:40px;
+    left:40px;
+}
+
+.top-right{
+    top:40px;
+    right:40px;
+}
+
+/* Wave */
+
+.wave-line{
+    position:absolute;
+    width:120%;
+    height:180px;
+    background:rgba(0,255,255,0.05);
+    border-radius:50%;
+    top:42%;
+    left:-10%;
+    transform:rotate(-2deg);
+}
+
+/* Login Box */
+
+.login-container{
+    width:400px;
+    margin:80px auto;
+    padding:40px;
+    background:rgba(0,15,25,0.75);
+    border:1px solid rgba(0,255,255,0.2);
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 30px rgba(0,255,255,0.15);
+    position:relative;
+    z-index:10;
+}
+
+/* Heading */
+
+.login-container h2{
+    color:#00d9ff;
+    text-align:center;
+    font-size:42px;
+    margin-bottom:30px;
+}
+
+/* Inputs */
+
+.login-container input,
+.login-container select{
+    width:100%;
+    padding:14px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+/* Placeholder */
+
+.login-container input::placeholder{
+    color:rgba(255,255,255,0.7);
+}
+
+/* Dropdown */
+
+.login-container select{
+    background:#102432;
+    color:white;
+}
+
+.login-container select option{
+    background:#102432;
+    color:white;
+}
+
+/* Button */
+
+.login-container button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#00d9ff,#0099ff);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-container button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 20px rgba(0,217,255,0.5);
+}
+
+/* Bottom Text */
+
+.login-container p{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+    font-size:16px;
+}
+
+.login-container a{
+    color:#00d9ff;
+    text-decoration:none;
+}
+/* Home Button Style */
+
+.nav-links a{
+    background: linear-gradient(90deg,#00d9ff,#0099ff);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0,217,255,0.3);
+}
+
+.nav-links a:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0,217,255,0.5);
+}
+/* HOME BUTTON */
+
+.nav-links a{
+    background: linear-gradient(90deg,#00d9ff,#0099ff);
+    color: #ffffff !important;
+    padding: 10px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    display: inline-block;
+    border: none;
+    transition: 0.3s ease;
+    box-shadow: 0 0 15px rgba(0,217,255,0.35);
+}
+
+/* IMPORTANT */
+.nav-links a:visited,
+.nav-links a:link,
+.nav-links a:active{
+    color: white !important;
+}
+
+.nav-links a:hover{
+    background: linear-gradient(90deg,#00c2e6,#008ae6);
+    color: white !important;
+    transform: scale(1.05);
+}
+#photoTypes{
+
+width:100%;
+height:150px;
+padding:10px;
+border-radius:10px;
+background:#14384d;
+color:white;
+border:none;
+font-size:16px;
+
+}
+
+.type{
+
+background:#14384d;
+padding:10px;
+border-radius:10px;
+text-align:center;
+
+}
+
+.types{
+
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:15px;
+
+}
+#photoTypes{
+width:100%;
+height:150px;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+background:#14384d;
+color:white;
+border:none;
+font-size:16px;
+}
+.dropdown{
+position:relative;
+width:300px;
+}
+
+.dropbtn{
+width:100%;
+padding:10px;
+background:#14384d;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.dropdown-content{
+
+display:none;
+position:absolute;
+background:#0d2432;
+width:100%;
+padding:10px;
+border-radius:10px;
+z-index:1;
+
+}
+
+.dropdown-content label{
+
+display:block;
+padding:5px;
+cursor:pointer;
+
+}
+#upload{
+
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:70vh;
+
+}
+
+#upload .card{
+
+width:350px;
+background:#132936;
+padding:35px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,217,255,0.3);
+
+}
+
+
+/* ===== EXPLORE PAGE GRID ===== */
+
+.title{
+text-align:center;
+font-size:34px;
+margin:20px 0;
+font-weight:bold;
+color:#fff;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    padding:20px;
+}
+
+/* CATEGORY CARD */
+
+.categoryCard{
+    background:#14384d;
+    width:220px;
+    height:220px;   /* square shape */
+    padding:15px;
+    border-radius:18px;
+    cursor:pointer;
+    text-align:center;
+    transition:0.3s;
+    overflow:hidden;
+}
+
+.categoryCard:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px #00d8ff;
+}
+
+.categoryCard img{
+    width:100%;
+    height:140px;   /* smaller image */
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.categoryCard h2{
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.card p{
+
+text-align:center;
+
+margin-top:10px;
+
+font-size:15px;
+
+color:#fff;
+
+}
+.uploadBtn{
+
+display:block;
+width:100%;
+padding:15px;
+background:#11d5ff;
+color:black;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+text-align:left;
+box-sizing:border-box;
+
+}
+.upload-btn{
+
+display:block;
+margin:25px auto;
+padding:14px 45px;
+
+background:#11d5ff;
+color:black;
+
+border:none;
+border-radius:10px;
+
+font-size:18px;
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+.upload-btn:hover{
+
+transform:scale(1.05);
+
+}
+.category-box{
+margin-bottom:40px;
+padding:20px;
+background:#14384d;
+border-radius:15px;
+}
+
+.photo-grid{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.photo-card{
+text-align:center;
+}
+
+.photo-card img{
+border-radius:10px;
+object-fit:cover;
+}
+/* Main gallery */
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:30px;
+}
+
+/* Category card */
+.category-box{
+background:#102b3d;
+border-radius:20px;
+padding:15px;
+height:320px;
+overflow:hidden;
+
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+
+box-shadow:0 0 15px rgba(0,217,255,0.2);
+
+transition:0.3s;
+}
+
+/* Hover effect */
+.category-box:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(0,217,255,0.6);
+}
+
+/* Category title */
+.category-box h2{
+font-size:28px;
+text-align:center;
+color:white;
+margin-bottom:15px;
+}
+
+/* Image grid inside card */
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+flex-grow:1;
+}
+
+/* Images */
+.grid img{
+width:100%;
+height:110px;
+object-fit:cover;
+border-radius:12px;
+transition:0.3s;
+}
+
+/* Image hover */
+.grid img:hover{
+transform:scale(1.05);
+}
+
+/* Price and text */
+.photo-card{
+text-align:center;
+color:white;
+font-size:14px;
+}
+
+.photo-card h3{
+font-size:14px;
+margin-top:5px;
+}
+
+.photo-card p{
+color:#00d8ff;
+font-weight:bold;
+}
